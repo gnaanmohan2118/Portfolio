@@ -4,9 +4,29 @@ import { useMobile, useScrollProgress } from "./hooks.js";
 import { R, Pill, Footer, HSwipe, inp } from "./components.jsx";
 
 function Typer() {
-  const [idx, setIdx] = useState(0); const [text, setText] = useState(""); const [del, setDel] = useState(false);
-  useEffect(() => { const target = D.roles[idx]; let timer; if (!del) { if (text.length < target.length) timer = setTimeout(() => setText(target.slice(0, text.length + 1)), 50); else timer = setTimeout(() => setDel(true), 2200) } else { if (text.length > 0) timer = setTimeout(() => setText(text.slice(0, -1)), 25); else { setDel(false); setIdx((idx + 1) % D.roles.length) } } return () => clearTimeout(timer) }, [text, del, idx]);
-  return <span style={{ color: "var(--acc)" }}>{text}<span style={{ display: "inline-block", width: 2, height: "1.1em", background: "var(--acc)", marginLeft: 2, verticalAlign: "text-bottom", animation: "blink 1s step-end infinite" }} /></span>;
+  const [idx, setIdx] = useState(0);
+  const [phase, setPhase] = useState("in");
+  useEffect(() => {
+    var timer;
+    if (phase === "in") { timer = setTimeout(function() { setPhase("out"); }, 2800); }
+    else if (phase === "out") { timer = setTimeout(function() { setIdx(function(i) { return (i + 1) % D.roles.length; }); setPhase("in"); }, 600); }
+    return function() { clearTimeout(timer); };
+  }, [phase, idx]);
+  return <span style={{ position: "relative", display: "inline-block", overflow: "hidden", verticalAlign: "bottom", height: "1.4em" }}>
+    {D.roles.map(function(role, i) {
+      var active = i === idx;
+      var entering = active && phase === "in";
+      var leaving = active && phase === "out";
+      return <span key={i} style={{
+        position: i === 0 ? "relative" : "absolute", left: 0, right: 0, top: 0,
+        display: "block", whiteSpace: "nowrap", color: "var(--acc)",
+        opacity: entering ? 1 : 0,
+        transform: entering ? "translateY(0)" : leaving ? "translateY(-100%)" : "translateY(60%)",
+        transition: phase === "in" ? "opacity 0.5s ease, transform 0.5s cubic-bezier(.16,1,.3,1)" : "opacity 0.4s ease, transform 0.4s ease-in",
+        pointerEvents: "none"
+      }}>{role}</span>;
+    })}
+  </span>;
 }
 
 function NameReveal() {
@@ -139,7 +159,7 @@ export default function Home({ go }) {
   const [hr, setHr] = useState(false); useEffect(() => { setTimeout(() => setHr(true), 300) }, []);
   const ow = [{ text: "Software Engineer", from: "translateX(-40px)", delay: .3 }, { text: "/", from: "translateY(-20px)", delay: .5 }, { text: "Cloud Architect", from: "translateY(30px)", delay: .55 }, { text: "/", from: "translateY(-20px)", delay: .7 }, { text: "Explorer", from: "translateX(40px)", delay: .75 }];
   return <>
-    <section style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "120px 24px 80px", position: "relative", overflow: "hidden" }}><Particles /><div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center" }}><MagneticPhoto /><div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "center", flexWrap: "wrap", marginBottom: 20 }}>{ow.map((w, i) => <span key={i} style={{ fontFamily: "var(--fm)", fontSize: 14, color: w.text === "/" ? "var(--ink3)" : "var(--acc)", letterSpacing: 2, textTransform: "uppercase", display: "inline-block", opacity: hr ? 1 : 0, transform: hr ? "translate(0)" : w.from, transition: `all .6s cubic-bezier(.16,1,.3,1) ${w.delay}s` }}>{w.text}</span>)}</div><NameReveal /><div style={{ opacity: hr ? 1 : 0, transition: "opacity .8s ease 3.2s", marginTop: 20 }}><p style={{ fontFamily: "var(--fb)", fontSize: "clamp(18px,2.2vw,22px)", fontWeight: 300, color: "var(--ink2)" }}>I am a/an <Typer /></p></div><div style={{ opacity: hr ? 1 : 0, transform: hr ? "translateY(0)" : "translateY(16px)", transition: "all .6s ease 3.6s", marginTop: 36 }}><div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}><a href="#work" style={{ display: "inline-flex", padding: "14px 30px", borderRadius: 99, background: "var(--acc)", color: "#fff", fontFamily: "var(--fb)", fontSize: 16, fontWeight: 500, textDecoration: "none" }}>See My Work</a><button onClick={() => { go("life"); scrollTo({ top: 0, behavior: "smooth" }) }} style={{ padding: "14px 30px", borderRadius: 99, background: "transparent", color: "var(--acc)", border: "1.5px solid var(--acc)", fontFamily: "var(--fb)", fontSize: 16, fontWeight: 500, cursor: "pointer" }}>Life of GMG</button></div></div></div></section>
+    <section style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "120px 24px 80px", position: "relative", overflow: "hidden" }}><Particles /><div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center" }}><MagneticPhoto /><div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "center", flexWrap: "wrap", marginBottom: 20 }}>{ow.map((w, i) => <span key={i} style={{ fontFamily: "var(--fm)", fontSize: 14, color: w.text === "/" ? "var(--ink3)" : "var(--acc)", letterSpacing: 2, textTransform: "uppercase", display: "inline-block", opacity: hr ? 1 : 0, transform: hr ? "translate(0)" : w.from, transition: `all .6s cubic-bezier(.16,1,.3,1) ${w.delay}s` }}>{w.text}</span>)}</div><NameReveal /><div style={{ opacity: hr ? 1 : 0, transition: "opacity .8s ease 3.2s", marginTop: 20 }}><p style={{ fontFamily: "var(--fb)", fontSize: "clamp(18px,2.2vw,22px)", fontWeight: 300, color: "var(--ink2)" }}><Typer /></p></div><div style={{ opacity: hr ? 1 : 0, transform: hr ? "translateY(0)" : "translateY(16px)", transition: "all .6s ease 3.6s", marginTop: 36 }}><div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}><a href="#work" style={{ display: "inline-flex", padding: "14px 30px", borderRadius: 99, background: "var(--acc)", color: "#fff", fontFamily: "var(--fb)", fontSize: 16, fontWeight: 500, textDecoration: "none" }}>See My Work</a><button onClick={() => { go("life"); scrollTo({ top: 0, behavior: "smooth" }) }} style={{ padding: "14px 30px", borderRadius: 99, background: "transparent", color: "var(--acc)", border: "1.5px solid var(--acc)", fontFamily: "var(--fb)", fontSize: 16, fontWeight: 500, cursor: "pointer" }}>Life of GMG</button></div></div></div></section>
 
     <section id="work" style={{ padding: "120px 24px" }}><div style={{ maxWidth: 1200, margin: "0 auto" }}>
       <R><div style={{ textAlign: "center", marginBottom: 80 }}><p style={{ fontFamily: "var(--fm)", fontSize: 13, letterSpacing: 2, textTransform: "uppercase", color: "var(--acc)", marginBottom: 12 }}>Experience</p><h2 style={{ fontFamily: "var(--fd)", fontSize: "clamp(40px,6vw,64px)", fontWeight: 900, letterSpacing: -2.5 }}>Where impact<br /><span style={{ background: "linear-gradient(90deg,#ff6b6b,#ee5a24,#e056a0,#0071e3,#5ac8fa,#30d158,#ff6b6b)", backgroundSize: "300% 100%", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", animation: "gradientShift 4s ease infinite" }}>was made.</span></h2></div></R>
