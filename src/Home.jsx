@@ -135,12 +135,13 @@ export default function Home({ go }) {
     </div></section>
 
     <ScrollSkills />
-    <ProvenImpact />
 
     <section style={{ padding: "120px 24px" }}><div style={{ maxWidth: 1300, margin: "0 auto", paddingLeft: 48 }}>
       <R><div style={{ textAlign: "center", marginBottom: 48 }}><p style={{ fontFamily: "var(--fm)", fontSize: 13, letterSpacing: 2, textTransform: "uppercase", color: "var(--acc)", marginBottom: 12 }}>Certifications</p><h2 style={{ fontFamily: "var(--fd)", fontSize: "clamp(32px,4.5vw,52px)", fontWeight: 800, letterSpacing: -2 }}><span style={{ background: "linear-gradient(90deg,#FF9900,#e056a0,#7B42BC,#326ce5,#A51C30,#FF9900)", backgroundSize: "300% 100%", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", animation: "gradientShift 6s ease infinite" }}>Credentials that back it up.</span></h2></div></R>
       <R d={.1}><CertShowcase /></R>
     </div></section>
+
+    <ProvenImpact />
 
     <section id="contact" style={{ padding: "120px 24px", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, background: "var(--bg)" }} />
