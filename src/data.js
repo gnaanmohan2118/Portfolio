@@ -16,12 +16,12 @@ export const D = {
   form: "https://formspree.io/f/xjkovypw",
 
   roles: [
-    "Software Engineer at Oracle",
-    "Gen AI Engineer",
-    "AWS Solutions Architect",
-    "Certified Kubernetes Administrator",
-    "Engineer who ships",
-    "Builder of things that scale"
+    "I started as a Backend Engineer at Accenture",
+    "Now I'm a Software Engineer at Oracle",
+    "I build AI systems that work offline",
+    "On infrastructure that can't afford to fail",
+    "For banks that serve millions",
+    "I am Gnana Ganesh"
   ],
 
   skills: [
