@@ -71,6 +71,24 @@ function ProvenImpact() {
   </div></section>;
 }
 
+function ResumeViewer() {
+  const [open, setOpen] = useState(false);
+  const rawUrl = "https://raw.githubusercontent.com/gnaanmohan2118/Portfolio/main/Gnana_Ganesh_Resume.pdf";
+  return <R><section style={{ padding: "60px 24px 80px", textAlign: "center" }}>
+    <p style={{ fontFamily: "var(--fm)", fontSize: 13, letterSpacing: 2, textTransform: "uppercase", color: "var(--ink3)", marginBottom: 16 }}>Want the full specs?</p>
+    <button onClick={() => setOpen(!open)} style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "16px 36px", borderRadius: 99, background: "var(--card)", border: "1px solid var(--rule)", color: "var(--ink)", fontFamily: "var(--fb)", fontSize: 16, fontWeight: 500, cursor: "pointer", transition: "all .3s", boxShadow: "0 4px 20px rgba(0,0,0,.06)" }}><i className={open ? "fas fa-times" : "fas fa-file-alt"} style={{ color: "var(--acc)", fontSize: 18, transition: "transform .3s" }} />{open ? "Close" : "View Resume"}</button>
+    <div style={{ maxWidth: 900, margin: "0 auto", overflow: "hidden", transition: "all .6s cubic-bezier(.16,1,.3,1)", maxHeight: open ? 1200 : 0, opacity: open ? 1 : 0, marginTop: open ? 32 : 0 }}>
+      <div style={{ background: "var(--card)", border: "1px solid var(--rule)", borderRadius: 20, overflow: "hidden", boxShadow: "0 12px 48px rgba(0,0,0,.1)" }}>
+        <iframe src={open ? rawUrl + "#toolbar=0&navpanes=0" : "about:blank"} title="Resume" style={{ width: "100%", height: 1000, border: "none", display: "block" }} />
+        <div style={{ padding: "16px 24px", borderTop: "1px solid var(--rule)", display: "flex", justifyContent: "center", gap: 16 }}>
+          <a href={rawUrl} download="Gnana_Ganesh_Resume.pdf" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 24px", borderRadius: 99, background: "var(--acc)", color: "#fff", fontFamily: "var(--fb)", fontSize: 14, fontWeight: 500, textDecoration: "none", transition: "all .3s" }}><i className="fas fa-download" style={{ fontSize: 13 }} />Download PDF</a>
+          <a href={D.resume} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 24px", borderRadius: 99, background: "transparent", border: "1px solid var(--rule)", color: "var(--ink2)", fontFamily: "var(--fb)", fontSize: 14, fontWeight: 500, textDecoration: "none", transition: "all .3s" }}><i className="fab fa-github" style={{ fontSize: 13 }} />View on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section></R>;
+}
+
 const CertIcon = ({ type }) => { const s = { width: 56, height: 56 };
   if (type === "aws") return <svg viewBox="0 0 48 48" style={s}><path d="M13.5 21.6c0 .7.1 1.2.3 1.6.2.4.4.8.8 1.2.1.2.2.3.2.5s-.1.3-.3.5l-1 .7c-.2.1-.3.2-.4.2-.2 0-.3-.1-.5-.3-.3-.3-.5-.6-.7-.9-.2-.3-.4-.7-.6-1.1-1.6 1.9-3.6 2.8-6 2.8-1.7 0-3.1-.5-4.1-1.5S0 23.5 0 22.1c0-1.5.5-2.8 1.6-3.7 1.1-1 2.5-1.4 4.3-1.4.6 0 1.2 0 1.9.1s1.3.2 2 .4v-1.3c0-1.3-.3-2.2-.8-2.8-.6-.6-1.5-.8-2.9-.8-.6 0-1.3.1-1.9.2-.7.2-1.3.4-1.9.6-.3.1-.5.2-.6.2h-.3c-.2 0-.3-.2-.3-.5v-.8c0-.3 0-.5.1-.6.1-.1.2-.3.5-.4.6-.3 1.4-.6 2.2-.8.9-.2 1.8-.4 2.8-.4 2.1 0 3.7.5 4.6 1.5 1 1 1.4 2.5 1.4 4.5v5.9zm-8.2 3.1c.6 0 1.2-.1 1.8-.3.7-.2 1.2-.6 1.7-1.1.3-.3.5-.7.6-1.1.1-.4.2-.9.2-1.5v-.7c-.5-.1-1.1-.2-1.6-.3-.6-.1-1.1-.1-1.6-.1-1.2 0-2 .2-2.6.7-.6.5-.9 1.2-.9 2.1 0 .8.2 1.5.6 1.9.5.3 1.1.4 1.8.4z" fill="#FF9900" /><path d="M45.4 33.5c-5.6 4.1-13.6 6.3-20.6 6.3-9.7 0-18.5-3.6-25.1-9.6-.5-.5-.1-1.1.6-.8 7.1 4.2 16 6.7 25.1 6.7 6.2 0 12.9-1.3 19.1-3.9.9-.4 1.7.6.9 1.3z" fill="#FF9900" /><path d="M47.4 31.1c-.7-.9-4.8-.4-6.6-.2-.6.1-.6-.4-.1-.8 3.2-2.3 8.5-1.6 9.1-.8.6.8-.2 6.2-3.2 8.8-.5.4-.9.2-.7-.3.7-1.7 2.2-5.7 1.5-6.7z" fill="#FF9900" /></svg>;
   if (type === "tf") return <svg viewBox="0 0 48 48" style={s}><polygon points="20.1,5 20.1,17.3 30.7,23.4 30.7,11.1" fill="#7B42BC" /><polygon points="30.7,23.4 30.7,11.1 41.3,17.3 41.3,29.6" fill="#4040B2" /><polygon points="9.4,11.1 9.4,23.4 20.1,29.6 20.1,17.3" fill="#7B42BC" /><polygon points="20.1,31.5 20.1,43.8 30.7,37.7 30.7,25.4" fill="#7B42BC" /></svg>;
@@ -143,10 +161,7 @@ export default function Home({ go }) {
 
     <ProvenImpact />
 
-    <R><section style={{ padding: "60px 24px 80px", textAlign: "center" }}>
-      <p style={{ fontFamily: "var(--fm)", fontSize: 13, letterSpacing: 2, textTransform: "uppercase", color: "var(--ink3)", marginBottom: 16 }}>Want the full specs?</p>
-      <a href={D.resume} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "16px 36px", borderRadius: 99, background: "var(--card)", border: "1px solid var(--rule)", color: "var(--ink)", fontFamily: "var(--fb)", fontSize: 16, fontWeight: 500, textDecoration: "none", transition: "all .3s", boxShadow: "0 4px 20px rgba(0,0,0,.06)" }}><i className="fas fa-file-alt" style={{ color: "var(--acc)", fontSize: 18 }} />View Resume</a>
-    </section></R>
+    <ResumeViewer />
 
     <section id="contact" style={{ padding: "120px 24px", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, background: "var(--bg)" }} />
