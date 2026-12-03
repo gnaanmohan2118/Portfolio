@@ -74,12 +74,13 @@ function ProvenImpact() {
 function ResumeViewer() {
   const [open, setOpen] = useState(false);
   const rawUrl = "https://raw.githubusercontent.com/gnaanmohan2118/Portfolio/main/Gnana_Ganesh_Resume.pdf";
+  const viewerUrl = "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(rawUrl);
   return <R><section style={{ padding: "60px 24px 80px", textAlign: "center" }}>
     <p style={{ fontFamily: "var(--fm)", fontSize: 13, letterSpacing: 2, textTransform: "uppercase", color: "var(--ink3)", marginBottom: 16 }}>Want the full specs?</p>
     <button onClick={() => setOpen(!open)} style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "16px 36px", borderRadius: 99, background: "var(--card)", border: "1px solid var(--rule)", color: "var(--ink)", fontFamily: "var(--fb)", fontSize: 16, fontWeight: 500, cursor: "pointer", transition: "all .3s", boxShadow: "0 4px 20px rgba(0,0,0,.06)" }}><i className={open ? "fas fa-times" : "fas fa-file-alt"} style={{ color: "var(--acc)", fontSize: 18, transition: "transform .3s" }} />{open ? "Close" : "View Resume"}</button>
     <div style={{ maxWidth: 900, margin: "0 auto", overflow: "hidden", transition: "all .6s cubic-bezier(.16,1,.3,1)", maxHeight: open ? 1200 : 0, opacity: open ? 1 : 0, marginTop: open ? 32 : 0 }}>
       <div style={{ background: "var(--card)", border: "1px solid var(--rule)", borderRadius: 20, overflow: "hidden", boxShadow: "0 12px 48px rgba(0,0,0,.1)" }}>
-        <iframe src={open ? rawUrl + "#toolbar=0&navpanes=0" : "about:blank"} title="Resume" style={{ width: "100%", height: 1000, border: "none", display: "block" }} />
+        <iframe src={open ? viewerUrl : "about:blank"} title="Resume" style={{ width: "100%", height: 1000, border: "none", display: "block" }} />
         <div style={{ padding: "16px 24px", borderTop: "1px solid var(--rule)", display: "flex", justifyContent: "center", gap: 16 }}>
           <a href={rawUrl} download="Gnana_Ganesh_Resume.pdf" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 24px", borderRadius: 99, background: "var(--acc)", color: "#fff", fontFamily: "var(--fb)", fontSize: 14, fontWeight: 500, textDecoration: "none", transition: "all .3s" }}><i className="fas fa-download" style={{ fontSize: 13 }} />Download PDF</a>
           <a href={D.resume} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 24px", borderRadius: 99, background: "transparent", border: "1px solid var(--rule)", color: "var(--ink2)", fontFamily: "var(--fb)", fontSize: 14, fontWeight: 500, textDecoration: "none", transition: "all .3s" }}><i className="fab fa-github" style={{ fontSize: 13 }} />View on GitHub</a>
