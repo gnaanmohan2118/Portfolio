@@ -40,20 +40,22 @@ export const D = {
     ["Microservices / Event-driven", 85]
   ],
 
+  resume: "https://github.com/gnaanmohan2118/Portfolio/blob/main/Gnana_Ganesh_Resume.pdf",
+
   oracle: {
     company: "Oracle",
     role: "Software Engineer",
     period: "Feb 2026 / Present",
     color: "#c74634",
     gradient: "linear-gradient(135deg,#c74634,#ff6b4a,#c74634)",
-    tagline: "Where I innovate.",
-    desc: "Enterprise AI for global banking. Log analytics, AIOps, computer vision and incident intelligence across 10+ production environments.",
+    tagline: "Where AI meets air gaps.",
+    desc: "Enterprise banking. Air-gapped networks. No cloud APIs, no internet, no shortcuts. Every model runs locally, every pipeline survives on its own. This is where I build AI systems that actually work.",
     points: [
-      "Architected AI-powered log analytics and incident intelligence platform across 10+ production banking environments, achieving 1-3 minute detection SLA on air-gapped infrastructure with locally hosted LLMs. Improved incident response by 75%.",
-      "Designed an air-gapped AIOps platform integrating LLM-assisted query optimization, RAG-based knowledge management and automated root-cause analysis, achieving 49-68% query cost reduction on benchmark workloads.",
-      "Designed event-driven queue-based backend processing ~6M transactions per cycle and built a CNN-based OCR pipeline achieving 95%+ document extraction accuracy.",
-      "Engineered automated database health intelligence across 100+ RAC instances and 80+ databases, with AWR-driven performance analytics tracking 6 KPIs across 16 time intervals.",
-      "Built OCI-based incident intelligence platform ingesting 5,000+ incidents across 13 APIs, training ML models to predict customer impact across 200+ strategic enterprise accounts with 15-minute engagement SLA."
+      "The detection engine. Built an incident intelligence platform across 10+ banking environments. A hybrid classification pipeline with a 24-rule correlation engine that catches anomalies in 1-3 minutes on CPU-only, air-gapped infrastructure with locally hosted LLMs. Cut incident response time by 75%.",
+      "The query whisperer. Designed an AIOps platform that watches database performance and optimizes queries using LLM-assisted analysis. Deterministic SQL optimization paired with iterative LLM refinement. 49-68% query cost reduction on benchmarks.",
+      "The document brain. Built an event-driven backend handling ~6M transactions per cycle, paired with a CNN-based OCR pipeline that reads unstructured banking documents at 95%+ accuracy.",
+      "The health pulse. Automated health monitoring across 100+ RAC instances and 80+ databases. Daily digests, AWR-driven analytics tracking 6 KPIs across 16 time intervals, flagging anything that drifts more than 10% from baseline.",
+      "The crystal ball. Ingested 5,000+ incidents across 13 APIs, trained ML models to predict customer impact across 200+ enterprise accounts. A risk-scoring dashboard supporting a 15-minute engagement SLA."
     ]
   },
 
@@ -64,10 +66,10 @@ export const D = {
     color: "#a100ff",
     gradient: "linear-gradient(135deg,#a100ff,#c850ff,#a100ff)",
     tagline: "Where I built.",
-    desc: "ERP platforms, Gen AI apps, and cloud infrastructure serving thousands. Every deploy mattered.",
+    desc: "My first production systems. ERP platforms serving thousands, GenAI apps before everyone was building them, and cloud migrations where zero-downtime was the only option.",
     points: [
-      "Supported 2,500+ users with 300+ concurrent sessions by optimizing backend ERP services using Python and AWS RDS, maintaining >99.5% uptime. Built event-driven data pipelines using SQS, Lambda, and ETL workflows for zero-downtime migration. Automated CI/CD and infrastructure with Terraform and Kubernetes.",
-      "Developed an enterprise RAG-based knowledge retrieval system using LangChain and LLM APIs for 2,500+ engineers. Diagnosed and resolved critical production incidents across distributed microservices, earning the ACE Award for improving system stability."
+      "The backbone. Owned backend ERP services for 2,500+ users and 300+ concurrent sessions. Built event-driven pipelines with SQS, Lambda, and ETL workflows to migrate legacy systems without a single second of downtime. Automated the entire CI/CD and infrastructure layer with Terraform and Kubernetes.",
+      "The knowledge engine. Built an enterprise RAG system with LangChain for 2,500+ engineers before RAG was a buzzword. Diagnosed critical production incidents across distributed microservices. Earned the ACE Award for keeping systems stable when things broke."
     ]
   },
 
