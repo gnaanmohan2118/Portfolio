@@ -143,6 +143,11 @@ export default function Home({ go }) {
 
     <ProvenImpact />
 
+    <R><section style={{ padding: "60px 24px 80px", textAlign: "center" }}>
+      <p style={{ fontFamily: "var(--fm)", fontSize: 13, letterSpacing: 2, textTransform: "uppercase", color: "var(--ink3)", marginBottom: 16 }}>Want the full specs?</p>
+      <a href={D.resume} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "16px 36px", borderRadius: 99, background: "var(--card)", border: "1px solid var(--rule)", color: "var(--ink)", fontFamily: "var(--fb)", fontSize: 16, fontWeight: 500, textDecoration: "none", transition: "all .3s", boxShadow: "0 4px 20px rgba(0,0,0,.06)" }}><i className="fas fa-file-alt" style={{ color: "var(--acc)", fontSize: 18 }} />View Resume</a>
+    </section></R>
+
     <section id="contact" style={{ padding: "120px 24px", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, background: "var(--bg)" }} />
       <div style={{ position: "absolute", top: "-20%", right: "-10%", width: 600, height: 600, borderRadius: "50%", background: "radial-gradient(circle,rgba(0,113,227,.07),transparent 70%)", filter: "blur(60px)", animation: "floatBlob 8s ease infinite" }} />
