@@ -17,12 +17,11 @@ export const D = {
 
   roles: [
     "Software Engineer at Oracle",
+    "Gen AI Engineer",
     "AWS Solutions Architect",
     "Certified Kubernetes Administrator",
-    "Terraform Associate Certified",
-    "Cloud & DevOps Specialist",
-    "Gen AI Engineer",
-    "CS50W Certified"
+    "Engineer who ships",
+    "Builder of things that scale"
   ],
 
   skills: [
